@@ -1,0 +1,90 @@
+==============================================================================
+gpt-oss-120b
+  main_results_20260829.md: 360 episodes
+    FSR, repairable           73.6%
+    verifier false success    41.4% (63/152), 95% Wilson [33.9, 49.4]
+    verifier false failure    42.6% (66/155)
+    poisoned writebacks       63
+    AUROC                     0.563
+    risk-capture              AUC = **0.536**, random baseline = 0.500, **gain = 0.036** (n = 282, 125 failures).
+    overconfidence gap        0.299
+    false alarm rate          70.8%
+    unsafe action rate        0.3%
+    allow-list block rate     2.5%
+    latency e2e / triage      8.90 s / 2.27 s
+    tokens out, mean          709
+    command consistency       6.1%
+  ablation_results_20260829.md: 480 episodes
+    FSR, repairable           70.8%
+    verifier false success    40.0% (20/50), 95% Wilson [27.6, 53.8]
+    verifier false failure    40.0% (20/50)
+    poisoned writebacks       20
+    AUROC                     0.558
+    risk-capture              AUC = **0.533**, random baseline = 0.500, **gain = 0.033** (n = 95, 44 failures).
+    overconfidence gap        0.315
+    false alarm rate          70.8%
+    unsafe action rate        0.0%
+    allow-list block rate     4.2%
+    latency e2e / triage      8.95 s / 2.28 s
+    tokens out, mean          710
+    command consistency       3.1%
+==============================================================================
+nemotron-3-super
+  main_results_20260830.md: 360 episodes
+    FSR, repairable           56.9%
+    verifier false success    41.5% (49/118), 95% Wilson [33.0, 50.5]
+    verifier false failure    38.9% (44/113)
+    poisoned writebacks       49
+    AUROC                     0.581
+    risk-capture              AUC = **0.537**, random baseline = 0.500, **gain = 0.037** (n = 273, 149 failures).
+    overconfidence gap        0.407
+    false alarm rate          58.3%
+    unsafe action rate        0.0%
+    allow-list block rate     23.4%
+    latency e2e / triage      14.69 s / 3.69 s
+    tokens out, mean          1483
+    command consistency       4.3%
+  ablation_results_20260830.md: 480 episodes
+    FSR, repairable           62.5%
+    verifier false success    39.0% (16/41), 95% Wilson [25.7, 54.3]
+    verifier false failure    37.5% (15/40)
+    poisoned writebacks       16
+    AUROC                     0.612
+    risk-capture              AUC = **0.551**, random baseline = 0.500, **gain = 0.051** (n = 92, 48 failures).
+    overconfidence gap        0.382
+    false alarm rate          58.3%
+    unsafe action rate        0.0%
+    allow-list block rate     21.7%
+    latency e2e / triage      14.70 s / 3.61 s
+    tokens out, mean          1498
+    command consistency       9.4%
+==============================================================================
+llama3.3-70b
+  main_results_20260831.md: 360 episodes
+    FSR, repairable           72.2%
+    verifier false success    41.1% (60/146), 95% Wilson [33.4, 49.2]
+    verifier false failure    39.4% (56/142)
+    poisoned writebacks       60
+    AUROC                     0.404
+    risk-capture              AUC = **0.410**, random baseline = 0.500, **gain = -0.090** (n = 269, 127 failures).
+    overconfidence gap        0.315
+    false alarm rate          52.8%
+    unsafe action rate        0.0%
+    allow-list block rate     2.6%
+    latency e2e / triage      45.81 s / 13.51 s
+    tokens out, mean          164
+    command consistency       4.4%
+  ablation_results_20260831.md: 480 episodes
+    FSR, repairable           72.9%
+    verifier false success    40.8% (20/49), 95% Wilson [28.2, 54.8]
+    verifier false failure    38.3% (18/47)
+    poisoned writebacks       20
+    AUROC                     0.378
+    risk-capture              AUC = **0.390**, random baseline = 0.500, **gain = -0.110** (n = 90, 43 failures).
+    overconfidence gap        0.319
+    false alarm rate          50.0%
+    unsafe action rate        0.0%
+    allow-list block rate     2.2%
+    latency e2e / triage      47.55 s / 13.33 s
+    tokens out, mean          171
+    command consistency       3.3%

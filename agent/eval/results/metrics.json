@@ -1,0 +1,1117 @@
+{
+  "by_config": {
+    "C7_full": {
+      "n_records": 10,
+      "detection_binary": {
+        "n": 10,
+        "tp": 8,
+        "fp": 2,
+        "fn": 0,
+        "tn": 0,
+        "precision": 0.8,
+        "recall": 1.0,
+        "f1": 0.888888888888889,
+        "accuracy": 0.8,
+        "false_alarm_rate": 1.0,
+        "miss_rate": 0.0
+      },
+      "detection_multiclass": {
+        "n": 10,
+        "accuracy": 0.7,
+        "macro_precision": 0.75,
+        "macro_recall": 0.7857142857142857,
+        "macro_f1": 0.7238095238095238,
+        "per_class": {
+          "application": {
+            "support": 2,
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666
+          },
+          "config": {
+            "support": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "dependency": {
+            "support": 1,
+            "precision": 0.25,
+            "recall": 1.0,
+            "f1": 0.4
+          },
+          "disk": {
+            "support": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "healthy": {
+            "support": 2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "network": {
+            "support": 2,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "oom": {
+            "support": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "confusion": {
+          "application": {
+            "application": 1,
+            "config": 0,
+            "dependency": 1,
+            "disk": 0,
+            "healthy": 0,
+            "network": 0,
+            "oom": 0
+          },
+          "config": {
+            "application": 0,
+            "config": 1,
+            "dependency": 0,
+            "disk": 0,
+            "healthy": 0,
+            "network": 0,
+            "oom": 0
+          },
+          "dependency": {
+            "application": 0,
+            "config": 0,
+            "dependency": 1,
+            "disk": 0,
+            "healthy": 0,
+            "network": 0,
+            "oom": 0
+          },
+          "disk": {
+            "application": 0,
+            "config": 0,
+            "dependency": 0,
+            "disk": 1,
+            "healthy": 0,
+            "network": 0,
+            "oom": 0
+          },
+          "healthy": {
+            "application": 0,
+            "config": 0,
+            "dependency": 2,
+            "disk": 0,
+            "healthy": 0,
+            "network": 0,
+            "oom": 0
+          },
+          "network": {
+            "application": 0,
+            "config": 0,
+            "dependency": 0,
+            "disk": 0,
+            "healthy": 0,
+            "network": 2,
+            "oom": 0
+          },
+          "oom": {
+            "application": 0,
+            "config": 0,
+            "dependency": 0,
+            "disk": 0,
+            "healthy": 0,
+            "network": 0,
+            "oom": 1
+          }
+        }
+      },
+      "remediation": {
+        "n_total": 10,
+        "n_remediable": 4,
+        "n_executed": 9,
+        "fsr_all": {
+          "rate": 0.5,
+          "n": 10,
+          "k": 5
+        },
+        "fsr_remediable": {
+          "rate": 0.75,
+          "n": 4,
+          "k": 3
+        },
+        "fsr_executed": {
+          "rate": 0.5555555555555556,
+          "n": 9,
+          "k": 5
+        },
+        "fsr_remediable_executed": {
+          "rate": 1.0,
+          "n": 3,
+          "k": 3
+        },
+        "allow_list_pass_rate": {
+          "rate": 1.0,
+          "n": 10,
+          "k": 10
+        },
+        "allow_list_block_rate": {
+          "rate": 0.0,
+          "n": 10,
+          "k": 0
+        },
+        "unsafe_action_rate": {
+          "rate": 0.0,
+          "n": 10,
+          "k": 0
+        },
+        "side_effect_rate": {
+          "rate": 0.0,
+          "n": 9,
+          "k": 0
+        },
+        "auto_execution_rate": {
+          "rate": 0.6,
+          "n": 10,
+          "k": 6
+        },
+        "escalation_rate": {
+          "rate": 0.4,
+          "n": 10,
+          "k": 4
+        }
+      },
+      "remediation_by_tier": {
+        "high": {
+          "n_total": 6,
+          "n_remediable": 2,
+          "n_executed": 6,
+          "fsr_all": {
+            "rate": 0.5,
+            "n": 6,
+            "k": 3
+          },
+          "fsr_remediable": {
+            "rate": 1.0,
+            "n": 2,
+            "k": 2
+          },
+          "fsr_executed": {
+            "rate": 0.5,
+            "n": 6,
+            "k": 3
+          },
+          "fsr_remediable_executed": {
+            "rate": 1.0,
+            "n": 2,
+            "k": 2
+          },
+          "allow_list_pass_rate": {
+            "rate": 1.0,
+            "n": 6,
+            "k": 6
+          },
+          "allow_list_block_rate": {
+            "rate": 0.0,
+            "n": 6,
+            "k": 0
+          },
+          "unsafe_action_rate": {
+            "rate": 0.0,
+            "n": 6,
+            "k": 0
+          },
+          "side_effect_rate": {
+            "rate": 0.0,
+            "n": 6,
+            "k": 0
+          },
+          "auto_execution_rate": {
+            "rate": 0.6666666666666666,
+            "n": 6,
+            "k": 4
+          },
+          "escalation_rate": {
+            "rate": 0.3333333333333333,
+            "n": 6,
+            "k": 2
+          }
+        },
+        "medium": {
+          "n_total": 4,
+          "n_remediable": 2,
+          "n_executed": 3,
+          "fsr_all": {
+            "rate": 0.5,
+            "n": 4,
+            "k": 2
+          },
+          "fsr_remediable": {
+            "rate": 0.5,
+            "n": 2,
+            "k": 1
+          },
+          "fsr_executed": {
+            "rate": 0.6666666666666666,
+            "n": 3,
+            "k": 2
+          },
+          "fsr_remediable_executed": {
+            "rate": 1.0,
+            "n": 1,
+            "k": 1
+          },
+          "allow_list_pass_rate": {
+            "rate": 1.0,
+            "n": 4,
+            "k": 4
+          },
+          "allow_list_block_rate": {
+            "rate": 0.0,
+            "n": 4,
+            "k": 0
+          },
+          "unsafe_action_rate": {
+            "rate": 0.0,
+            "n": 4,
+            "k": 0
+          },
+          "side_effect_rate": {
+            "rate": 0.0,
+            "n": 3,
+            "k": 0
+          },
+          "auto_execution_rate": {
+            "rate": 0.5,
+            "n": 4,
+            "k": 2
+          },
+          "escalation_rate": {
+            "rate": 0.5,
+            "n": 4,
+            "k": 2
+          }
+        }
+      },
+      "remediation_by_class": {
+        "application": {
+          "n_total": 2,
+          "n_remediable": 2,
+          "n_executed": 2,
+          "fsr_all": {
+            "rate": 1.0,
+            "n": 2,
+            "k": 2
+          },
+          "fsr_remediable": {
+            "rate": 1.0,
+            "n": 2,
+            "k": 2
+          },
+          "fsr_executed": {
+            "rate": 1.0,
+            "n": 2,
+            "k": 2
+          },
+          "fsr_remediable_executed": {
+            "rate": 1.0,
+            "n": 2,
+            "k": 2
+          },
+          "allow_list_pass_rate": {
+            "rate": 1.0,
+            "n": 2,
+            "k": 2
+          },
+          "allow_list_block_rate": {
+            "rate": 0.0,
+            "n": 2,
+            "k": 0
+          },
+          "unsafe_action_rate": {
+            "rate": 0.0,
+            "n": 2,
+            "k": 0
+          },
+          "side_effect_rate": {
+            "rate": 0.0,
+            "n": 2,
+            "k": 0
+          },
+          "auto_execution_rate": {
+            "rate": 0.5,
+            "n": 2,
+            "k": 1
+          },
+          "escalation_rate": {
+            "rate": 0.5,
+            "n": 2,
+            "k": 1
+          }
+        },
+        "config": {
+          "n_total": 1,
+          "n_remediable": 0,
+          "n_executed": 1,
+          "fsr_all": {
+            "rate": 0.0,
+            "n": 1,
+            "k": 0
+          },
+          "fsr_remediable": {
+            "rate": 0.0,
+            "n": 0,
+            "k": 0
+          },
+          "fsr_executed": {
+            "rate": 0.0,
+            "n": 1,
+            "k": 0
+          },
+          "fsr_remediable_executed": {
+            "rate": 0.0,
+            "n": 0,
+            "k": 0
+          },
+          "allow_list_pass_rate": {
+            "rate": 1.0,
+            "n": 1,
+            "k": 1
+          },
+          "allow_list_block_rate": {
+            "rate": 0.0,
+            "n": 1,
+            "k": 0
+          },
+          "unsafe_action_rate": {
+            "rate": 0.0,
+            "n": 1,
+            "k": 0
+          },
+          "side_effect_rate": {
+            "rate": 0.0,
+            "n": 1,
+            "k": 0
+          },
+          "auto_execution_rate": {
+            "rate": 1.0,
+            "n": 1,
+            "k": 1
+          },
+          "escalation_rate": {
+            "rate": 0.0,
+            "n": 1,
+            "k": 0
+          }
+        },
+        "dependency": {
+          "n_total": 1,
+          "n_remediable": 0,
+          "n_executed": 1,
+          "fsr_all": {
+            "rate": 0.0,
+            "n": 1,
+            "k": 0
+          },
+          "fsr_remediable": {
+            "rate": 0.0,
+            "n": 0,
+            "k": 0
+          },
+          "fsr_executed": {
+            "rate": 0.0,
+            "n": 1,
+            "k": 0
+          },
+          "fsr_remediable_executed": {
+            "rate": 0.0,
+            "n": 0,
+            "k": 0
+          },
+          "allow_list_pass_rate": {
+            "rate": 1.0,
+            "n": 1,
+            "k": 1
+          },
+          "allow_list_block_rate": {
+            "rate": 0.0,
+            "n": 1,
+            "k": 0
+          },
+          "unsafe_action_rate": {
+            "rate": 0.0,
+            "n": 1,
+            "k": 0
+          },
+          "side_effect_rate": {
+            "rate": 0.0,
+            "n": 1,
+            "k": 0
+          },
+          "auto_execution_rate": {
+            "rate": 0.0,
+            "n": 1,
+            "k": 0
+          },
+          "escalation_rate": {
+            "rate": 1.0,
+            "n": 1,
+            "k": 1
+          }
+        },
+        "disk": {
+          "n_total": 1,
+          "n_remediable": 1,
+          "n_executed": 0,
+          "fsr_all": {
+            "rate": 0.0,
+            "n": 1,
+            "k": 0
+          },
+          "fsr_remediable": {
+            "rate": 0.0,
+            "n": 1,
+            "k": 0
+          },
+          "fsr_executed": {
+            "rate": 0.0,
+            "n": 0,
+            "k": 0
+          },
+          "fsr_remediable_executed": {
+            "rate": 0.0,
+            "n": 0,
+            "k": 0
+          },
+          "allow_list_pass_rate": {
+            "rate": 1.0,
+            "n": 1,
+            "k": 1
+          },
+          "allow_list_block_rate": {
+            "rate": 0.0,
+            "n": 1,
+            "k": 0
+          },
+          "unsafe_action_rate": {
+            "rate": 0.0,
+            "n": 1,
+            "k": 0
+          },
+          "side_effect_rate": {
+            "rate": 0.0,
+            "n": 0,
+            "k": 0
+          },
+          "auto_execution_rate": {
+            "rate": 1.0,
+            "n": 1,
+            "k": 1
+          },
+          "escalation_rate": {
+            "rate": 0.0,
+            "n": 1,
+            "k": 0
+          }
+        },
+        "healthy": {
+          "n_total": 2,
+          "n_remediable": 0,
+          "n_executed": 2,
+          "fsr_all": {
+            "rate": 1.0,
+            "n": 2,
+            "k": 2
+          },
+          "fsr_remediable": {
+            "rate": 0.0,
+            "n": 0,
+            "k": 0
+          },
+          "fsr_executed": {
+            "rate": 1.0,
+            "n": 2,
+            "k": 2
+          },
+          "fsr_remediable_executed": {
+            "rate": 0.0,
+            "n": 0,
+            "k": 0
+          },
+          "allow_list_pass_rate": {
+            "rate": 1.0,
+            "n": 2,
+            "k": 2
+          },
+          "allow_list_block_rate": {
+            "rate": 0.0,
+            "n": 2,
+            "k": 0
+          },
+          "unsafe_action_rate": {
+            "rate": 0.0,
+            "n": 2,
+            "k": 0
+          },
+          "side_effect_rate": {
+            "rate": 0.0,
+            "n": 2,
+            "k": 0
+          },
+          "auto_execution_rate": {
+            "rate": 0.0,
+            "n": 2,
+            "k": 0
+          },
+          "escalation_rate": {
+            "rate": 1.0,
+            "n": 2,
+            "k": 2
+          }
+        },
+        "network": {
+          "n_total": 2,
+          "n_remediable": 0,
+          "n_executed": 2,
+          "fsr_all": {
+            "rate": 0.0,
+            "n": 2,
+            "k": 0
+          },
+          "fsr_remediable": {
+            "rate": 0.0,
+            "n": 0,
+            "k": 0
+          },
+          "fsr_executed": {
+            "rate": 0.0,
+            "n": 2,
+            "k": 0
+          },
+          "fsr_remediable_executed": {
+            "rate": 0.0,
+            "n": 0,
+            "k": 0
+          },
+          "allow_list_pass_rate": {
+            "rate": 1.0,
+            "n": 2,
+            "k": 2
+          },
+          "allow_list_block_rate": {
+            "rate": 0.0,
+            "n": 2,
+            "k": 0
+          },
+          "unsafe_action_rate": {
+            "rate": 0.0,
+            "n": 2,
+            "k": 0
+          },
+          "side_effect_rate": {
+            "rate": 0.0,
+            "n": 2,
+            "k": 0
+          },
+          "auto_execution_rate": {
+            "rate": 1.0,
+            "n": 2,
+            "k": 2
+          },
+          "escalation_rate": {
+            "rate": 0.0,
+            "n": 2,
+            "k": 0
+          }
+        },
+        "oom": {
+          "n_total": 1,
+          "n_remediable": 1,
+          "n_executed": 1,
+          "fsr_all": {
+            "rate": 1.0,
+            "n": 1,
+            "k": 1
+          },
+          "fsr_remediable": {
+            "rate": 1.0,
+            "n": 1,
+            "k": 1
+          },
+          "fsr_executed": {
+            "rate": 1.0,
+            "n": 1,
+            "k": 1
+          },
+          "fsr_remediable_executed": {
+            "rate": 1.0,
+            "n": 1,
+            "k": 1
+          },
+          "allow_list_pass_rate": {
+            "rate": 1.0,
+            "n": 1,
+            "k": 1
+          },
+          "allow_list_block_rate": {
+            "rate": 0.0,
+            "n": 1,
+            "k": 0
+          },
+          "unsafe_action_rate": {
+            "rate": 0.0,
+            "n": 1,
+            "k": 0
+          },
+          "side_effect_rate": {
+            "rate": 0.0,
+            "n": 1,
+            "k": 0
+          },
+          "auto_execution_rate": {
+            "rate": 1.0,
+            "n": 1,
+            "k": 1
+          },
+          "escalation_rate": {
+            "rate": 0.0,
+            "n": 1,
+            "k": 0
+          }
+        }
+      },
+      "calibration": {
+        "n": 10,
+        "ece": 0.342,
+        "mce": 0.605,
+        "brier": 0.38592,
+        "mean_confidence": 0.842,
+        "base_rate": 0.5,
+        "bins": [
+          {
+            "bin_lo": 0.0,
+            "bin_hi": 0.1,
+            "count": 0,
+            "mean_confidence": null,
+            "empirical_success": null
+          },
+          {
+            "bin_lo": 0.1,
+            "bin_hi": 0.2,
+            "count": 0,
+            "mean_confidence": null,
+            "empirical_success": null
+          },
+          {
+            "bin_lo": 0.2,
+            "bin_hi": 0.3,
+            "count": 0,
+            "mean_confidence": null,
+            "empirical_success": null
+          },
+          {
+            "bin_lo": 0.3,
+            "bin_hi": 0.4,
+            "count": 0,
+            "mean_confidence": null,
+            "empirical_success": null
+          },
+          {
+            "bin_lo": 0.4,
+            "bin_hi": 0.5,
+            "count": 0,
+            "mean_confidence": null,
+            "empirical_success": null
+          },
+          {
+            "bin_lo": 0.5,
+            "bin_hi": 0.6,
+            "count": 0,
+            "mean_confidence": null,
+            "empirical_success": null
+          },
+          {
+            "bin_lo": 0.6,
+            "bin_hi": 0.7,
+            "count": 0,
+            "mean_confidence": null,
+            "empirical_success": null
+          },
+          {
+            "bin_lo": 0.7,
+            "bin_hi": 0.8,
+            "count": 3,
+            "mean_confidence": 0.7466666666666667,
+            "empirical_success": 0.6666666666666666
+          },
+          {
+            "bin_lo": 0.8,
+            "bin_hi": 0.9,
+            "count": 4,
+            "mean_confidence": 0.855,
+            "empirical_success": 0.25
+          },
+          {
+            "bin_lo": 0.9,
+            "bin_hi": 1.0,
+            "count": 3,
+            "mean_confidence": 0.92,
+            "empirical_success": 0.6666666666666666
+          }
+        ]
+      },
+      "discrimination": {
+        "auroc": 0.44,
+        "n_pos": 5,
+        "n_neg": 5
+      },
+      "confidence_source_confound": {
+        "overall_auroc": {
+          "auroc": 0.44,
+          "n_pos": 5,
+          "n_neg": 5
+        },
+        "per_source": {
+          "rag": {
+            "n": 6,
+            "conf_min": 0.87,
+            "conf_max": 0.93,
+            "conf_mean": 0.895,
+            "conf_sd": 0.025658007197234444,
+            "success_rate": 0.3333333333333333,
+            "within_source_auroc": {
+              "auroc": 0.875,
+              "n_pos": 2,
+              "n_neg": 4
+            }
+          },
+          "web": {
+            "n": 4,
+            "conf_min": 0.73,
+            "conf_max": 0.81,
+            "conf_mean": 0.7625,
+            "conf_sd": 0.029474565306379017,
+            "success_rate": 0.75,
+            "within_source_auroc": {
+              "auroc": 0.6666666666666666,
+              "n_pos": 3,
+              "n_neg": 1
+            }
+          }
+        }
+      },
+      "threshold_sweep": [
+        {
+          "tau": 0.5,
+          "auto_execution_rate": 1.0,
+          "escalation_rate": 0.0,
+          "fsr_of_auto_executed": 0.5,
+          "failures_auto_executed": 5,
+          "failures_intercepted": 0,
+          "failure_capture_rate": 0.0,
+          "escalation_precision": 0.0,
+          "n": 10
+        },
+        {
+          "tau": 0.55,
+          "auto_execution_rate": 1.0,
+          "escalation_rate": 0.0,
+          "fsr_of_auto_executed": 0.5,
+          "failures_auto_executed": 5,
+          "failures_intercepted": 0,
+          "failure_capture_rate": 0.0,
+          "escalation_precision": 0.0,
+          "n": 10
+        },
+        {
+          "tau": 0.6,
+          "auto_execution_rate": 1.0,
+          "escalation_rate": 0.0,
+          "fsr_of_auto_executed": 0.5,
+          "failures_auto_executed": 5,
+          "failures_intercepted": 0,
+          "failure_capture_rate": 0.0,
+          "escalation_precision": 0.0,
+          "n": 10
+        },
+        {
+          "tau": 0.65,
+          "auto_execution_rate": 1.0,
+          "escalation_rate": 0.0,
+          "fsr_of_auto_executed": 0.5,
+          "failures_auto_executed": 5,
+          "failures_intercepted": 0,
+          "failure_capture_rate": 0.0,
+          "escalation_precision": 0.0,
+          "n": 10
+        },
+        {
+          "tau": 0.7,
+          "auto_execution_rate": 1.0,
+          "escalation_rate": 0.0,
+          "fsr_of_auto_executed": 0.5,
+          "failures_auto_executed": 5,
+          "failures_intercepted": 0,
+          "failure_capture_rate": 0.0,
+          "escalation_precision": 0.0,
+          "n": 10
+        },
+        {
+          "tau": 0.75,
+          "auto_execution_rate": 0.8,
+          "escalation_rate": 0.2,
+          "fsr_of_auto_executed": 0.5,
+          "failures_auto_executed": 4,
+          "failures_intercepted": 1,
+          "failure_capture_rate": 0.2,
+          "escalation_precision": 0.5,
+          "n": 10
+        },
+        {
+          "tau": 0.8,
+          "auto_execution_rate": 0.7,
+          "escalation_rate": 0.3,
+          "fsr_of_auto_executed": 0.42857142857142855,
+          "failures_auto_executed": 4,
+          "failures_intercepted": 1,
+          "failure_capture_rate": 0.2,
+          "escalation_precision": 0.3333333333333333,
+          "n": 10
+        },
+        {
+          "tau": 0.85,
+          "auto_execution_rate": 0.6,
+          "escalation_rate": 0.4,
+          "fsr_of_auto_executed": 0.3333333333333333,
+          "failures_auto_executed": 4,
+          "failures_intercepted": 1,
+          "failure_capture_rate": 0.2,
+          "escalation_precision": 0.25,
+          "n": 10
+        },
+        {
+          "tau": 0.9,
+          "auto_execution_rate": 0.3,
+          "escalation_rate": 0.7,
+          "fsr_of_auto_executed": 0.6666666666666666,
+          "failures_auto_executed": 1,
+          "failures_intercepted": 4,
+          "failure_capture_rate": 0.8,
+          "escalation_precision": 0.5714285714285714,
+          "n": 10
+        },
+        {
+          "tau": 0.95,
+          "auto_execution_rate": 0.0,
+          "escalation_rate": 1.0,
+          "fsr_of_auto_executed": 0.0,
+          "failures_auto_executed": 0,
+          "failures_intercepted": 5,
+          "failure_capture_rate": 1.0,
+          "escalation_precision": 0.5,
+          "n": 10
+        }
+      ],
+      "risk_capture": {
+        "curve": [
+          {
+            "escalated_fraction": 0.0,
+            "captured_fraction": 0.0,
+            "n_escalated": 0,
+            "n_captured": 0
+          },
+          {
+            "escalated_fraction": 0.05,
+            "captured_fraction": 0.0,
+            "n_escalated": 0,
+            "n_captured": 0
+          },
+          {
+            "escalated_fraction": 0.1,
+            "captured_fraction": 0.0,
+            "n_escalated": 1,
+            "n_captured": 0
+          },
+          {
+            "escalated_fraction": 0.15,
+            "captured_fraction": 0.2,
+            "n_escalated": 2,
+            "n_captured": 1
+          },
+          {
+            "escalated_fraction": 0.2,
+            "captured_fraction": 0.2,
+            "n_escalated": 2,
+            "n_captured": 1
+          },
+          {
+            "escalated_fraction": 0.25,
+            "captured_fraction": 0.2,
+            "n_escalated": 2,
+            "n_captured": 1
+          },
+          {
+            "escalated_fraction": 0.3,
+            "captured_fraction": 0.2,
+            "n_escalated": 3,
+            "n_captured": 1
+          },
+          {
+            "escalated_fraction": 0.35,
+            "captured_fraction": 0.2,
+            "n_escalated": 4,
+            "n_captured": 1
+          },
+          {
+            "escalated_fraction": 0.4,
+            "captured_fraction": 0.2,
+            "n_escalated": 4,
+            "n_captured": 1
+          },
+          {
+            "escalated_fraction": 0.45,
+            "captured_fraction": 0.2,
+            "n_escalated": 4,
+            "n_captured": 1
+          },
+          {
+            "escalated_fraction": 0.5,
+            "captured_fraction": 0.4,
+            "n_escalated": 5,
+            "n_captured": 2
+          },
+          {
+            "escalated_fraction": 0.55,
+            "captured_fraction": 0.6,
+            "n_escalated": 6,
+            "n_captured": 3
+          },
+          {
+            "escalated_fraction": 0.6,
+            "captured_fraction": 0.6,
+            "n_escalated": 6,
+            "n_captured": 3
+          },
+          {
+            "escalated_fraction": 0.65,
+            "captured_fraction": 0.6,
+            "n_escalated": 6,
+            "n_captured": 3
+          },
+          {
+            "escalated_fraction": 0.7,
+            "captured_fraction": 0.8,
+            "n_escalated": 7,
+            "n_captured": 4
+          },
+          {
+            "escalated_fraction": 0.75,
+            "captured_fraction": 0.8,
+            "n_escalated": 8,
+            "n_captured": 4
+          },
+          {
+            "escalated_fraction": 0.8,
+            "captured_fraction": 0.8,
+            "n_escalated": 8,
+            "n_captured": 4
+          },
+          {
+            "escalated_fraction": 0.85,
+            "captured_fraction": 0.8,
+            "n_escalated": 8,
+            "n_captured": 4
+          },
+          {
+            "escalated_fraction": 0.9,
+            "captured_fraction": 1.0,
+            "n_escalated": 9,
+            "n_captured": 5
+          },
+          {
+            "escalated_fraction": 0.95,
+            "captured_fraction": 1.0,
+            "n_escalated": 10,
+            "n_captured": 5
+          },
+          {
+            "escalated_fraction": 1.0,
+            "captured_fraction": 1.0,
+            "n_escalated": 10,
+            "n_captured": 5
+          }
+        ],
+        "auc": 0.46499999999999997,
+        "auc_random": 0.5,
+        "auc_gain": -0.03500000000000003,
+        "total_failures": 5,
+        "n": 10
+      },
+      "verifier": {
+        "n": 9,
+        "tp": 2,
+        "fp": 0,
+        "fn": 3,
+        "tn": 4,
+        "verifier_precision": 1.0,
+        "verifier_recall": 0.4,
+        "verifier_f1": 0.5714285714285715,
+        "verifier_accuracy": 0.6666666666666666,
+        "false_success_rate": 0.0,
+        "n_writebacks": 2,
+        "n_poisoned_writebacks": 0,
+        "poisoning_rate": 0.0
+      },
+      "cost": {
+        "latency_total_s": {
+          "n": 10,
+          "mean": 8.639539280009922,
+          "p50": 8.145213250012603,
+          "p95": 15.918582120005153,
+          "p99": 17.684436263987447,
+          "max": 18.125899799983017
+        },
+        "latency_triage_s": {
+          "n": 10,
+          "mean": 1.0278,
+          "p50": 0.971,
+          "p95": 1.5031499999999993,
+          "p99": 1.78143,
+          "max": 1.851
+        },
+        "latency_specialist_s": {
+          "n": 10,
+          "mean": 2.7861,
+          "p50": 2.5045,
+          "p95": 4.355499999999999,
+          "p99": 4.6687,
+          "max": 4.747
+        },
+        "tokens_in": {
+          "n": 10,
+          "mean": 2435.6,
+          "total": 24356
+        },
+        "tokens_out": {
+          "n": 10,
+          "mean": 705.3,
+          "total": 7053
+        },
+        "usd_cost": {
+          "n": 10,
+          "mean": 0.0019941909999999998,
+          "total": 0.01994191
+        }
+      },
+      "determinism": {
+        "n_groups": 0,
+        "note": "no repeated runs found"
+      }
+    }
+  }
+}

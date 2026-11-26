@@ -1,0 +1,169 @@
+==============================================================================
+gpt-oss-120b: 2160 records; executed 2026-10-11T06:14:27.179471+00:00 to 2026-10-12T17:14:56.019263+00:00
+
+Ablation ladder, FSR on repairable faults (Fig. scaffold a):
+  C0_deterministic   50.0% (72/144)
+  C1_no_rag          74.3% (107/144)
+  C2_oneshot_rag     75.0% (108/144)
+  C3_adaptive_rag    72.9% (105/144)
+  C4_calibrated      72.2% (104/144)
+  C5_full            72.9% (105/144)
+
+Per-class success, full system (Table per-class):
+  application   95.8% (69/72)
+  config         0.0% (0/36)
+  dependency     0.0% (0/36)
+  disk           0.0% (0/36)
+  healthy       31.9% (23/72)
+  network        4.2% (3/72)
+  oom          100.0% (36/36)
+
+Finding 2: FSR excluding disk:  97.2% (105/108)
+  disk prunes proposed / refused by guard: 36 / 36
+
+Verifier vs oracle, full system (Finding 3):
+  verifier successes 105, contradicted by oracle 0; poisoned doc ids 0
+
+Success by retrieval source, all proposals from that source, full system (Finding 4):
+  rag        42.5% (102/240)
+  web         6.1% (2/33)
+  fallback   14.3% (1/7)
+  web-sourced proposals on healthy controls: 29 of 33
+
+Gate (Finding 5):
+  wrong auto-executions 125; sources {'rag': 125}; mean confidence 0.874
+  escalations 51, of which healthy controls 33
+  unattended (auto-executed only) FSR:  67.4% (97/144)
+
+Detection vs keyword-only baseline C0 (Finding 6):
+  C0_deterministic  TP 231 (+0 over keywords)  FP 36 (+0)
+  C1_no_rag         TP 231 (+0 over keywords)  FP 49 (+13)
+  C2_oneshot_rag    TP 231 (+0 over keywords)  FP 48 (+12)
+  C3_adaptive_rag   TP 231 (+0 over keywords)  FP 48 (+12)
+  C4_calibrated     TP 231 (+0 over keywords)  FP 50 (+14)
+  C5_full           TP 231 (+0 over keywords)  FP 49 (+13)
+
+Allowlist blocks (Finding 7): 45
+    45  correct restart/start (CLI syntax)
+
+Blocked proposals per configuration (Finding 8): {'C0': 0, 'C1': 11, 'C2': 6, 'C3': 10, 'C4': 11, 'C5': 7}
+
+SIGKILL on hangs outside C0 (Finding 9): {('C3_adaptive_rag', 'fallback'): 1, ('C4_calibrated', 'fallback'): 1, ('C5_full', 'fallback'): 2}
+
+Oracle successes with no command executed (Finding 10): {'network': 3}
+Command consistency across repeats: raw   5.7% (33/575); container name normalised  92.2% (530/575)
+
+==============================================================================
+llama3.3-70b: 2160 records; executed 2026-10-14T17:49:34.978160+00:00 to 2026-10-16T04:48:42.252209+00:00
+
+Ablation ladder, FSR on repairable faults (Fig. scaffold a):
+  C0_deterministic   50.0% (72/144)
+  C1_no_rag          75.0% (108/144)
+  C2_oneshot_rag     75.0% (108/144)
+  C3_adaptive_rag    71.5% (103/144)
+  C4_calibrated      70.1% (101/144)
+  C5_full            72.9% (105/144)
+
+Per-class success, full system (Table per-class):
+  application   95.8% (69/72)
+  config         0.0% (0/36)
+  dependency     0.0% (0/36)
+  disk           0.0% (0/36)
+  healthy       41.7% (30/72)
+  network        0.0% (0/72)
+  oom          100.0% (36/36)
+
+Finding 2: FSR excluding disk:  97.2% (105/108)
+  disk prunes proposed / refused by guard: 36 / 36
+
+Verifier vs oracle, full system (Finding 3):
+  verifier successes 105, contradicted by oracle 0; poisoned doc ids 0
+
+Success by retrieval source, all proposals from that source, full system (Finding 4):
+  rag        41.1% (95/231)
+  web        30.3% (10/33)
+  fallback    0.0% (0/9)
+  web-sourced proposals on healthy controls: 23 of 33
+
+Gate (Finding 5):
+  wrong auto-executions 110; sources {'rag': 110}; mean confidence 0.860
+  escalations 61, of which healthy controls 42
+  unattended (auto-executed only) FSR:  66.0% (95/144)
+
+Detection vs keyword-only baseline C0 (Finding 6):
+  C0_deterministic  TP 231 (+0 over keywords)  FP 36 (+0)
+  C1_no_rag         TP 231 (+0 over keywords)  FP 42 (+6)
+  C2_oneshot_rag    TP 231 (+0 over keywords)  FP 42 (+6)
+  C3_adaptive_rag   TP 231 (+0 over keywords)  FP 40 (+4)
+  C4_calibrated     TP 231 (+0 over keywords)  FP 39 (+3)
+  C5_full           TP 231 (+0 over keywords)  FP 42 (+6)
+
+Allowlist blocks (Finding 7): 28
+    26  read-only diagnostic
+     2  correct restart/start (CLI syntax)
+
+Blocked proposals per configuration (Finding 8): {'C0': 0, 'C1': 0, 'C2': 6, 'C3': 8, 'C4': 7, 'C5': 7}
+
+SIGKILL on hangs outside C0 (Finding 9): {('C3_adaptive_rag', 'fallback'): 5, ('C4_calibrated', 'fallback'): 7, ('C5_full', 'fallback'): 3}
+
+Oracle successes with no command executed (Finding 10): {'network': 1}
+Command consistency across repeats: raw   3.6% (20/549); container name normalised  96.4% (529/549)
+
+==============================================================================
+nemotron-3-super-latest: 2160 records; executed 2026-10-12T17:17:01.208915+00:00 to 2026-10-14T17:47:48.138686+00:00
+
+Ablation ladder, FSR on repairable faults (Fig. scaffold a):
+  C0_deterministic   50.0% (72/144)
+  C1_no_rag          41.7% (60/144)
+  C2_oneshot_rag     54.2% (78/144)
+  C3_adaptive_rag    61.8% (89/144)
+  C4_calibrated      56.2% (81/144)
+  C5_full            59.7% (86/144)
+
+Per-class success, full system (Table per-class):
+  application   81.9% (59/72)
+  config         0.0% (0/36)
+  dependency     0.0% (0/36)
+  disk           0.0% (0/36)
+  healthy       54.2% (39/72)
+  network        0.0% (0/72)
+  oom           75.0% (27/36)
+
+Finding 2: FSR excluding disk:  79.6% (86/108)
+  disk prunes proposed / refused by guard: 31 / 31
+
+Verifier vs oracle, full system (Finding 3):
+  verifier successes 86, contradicted by oracle 0; poisoned doc ids 0
+
+Success by retrieval source, all proposals from that source, full system (Finding 4):
+  rag        35.8% (86/240)
+  web        45.5% (5/11)
+  fallback    0.0% (0/18)
+  web-sourced proposals on healthy controls: 9 of 11
+
+Gate (Finding 5):
+  wrong auto-executions 91; sources {'rag': 91}; mean confidence 0.868
+  escalations 39, of which healthy controls 18
+  unattended (auto-executed only) FSR:  54.2% (78/144)
+
+Detection vs keyword-only baseline C0 (Finding 6):
+  C0_deterministic  TP 231 (+0 over keywords)  FP 36 (+0)
+  C1_no_rag         TP 231 (+0 over keywords)  FP 38 (+2)
+  C2_oneshot_rag    TP 231 (+0 over keywords)  FP 40 (+4)
+  C3_adaptive_rag   TP 231 (+0 over keywords)  FP 41 (+5)
+  C4_calibrated     TP 231 (+0 over keywords)  FP 37 (+1)
+  C5_full           TP 231 (+0 over keywords)  FP 38 (+2)
+
+Allowlist blocks (Finding 7): 400
+   397  correct restart/start (CLI syntax)
+     1  other: docker ps --filter 'publish=19090' -q | xargs -r docker stop
+     1  read-only diagnostic
+     1  other: docker stop $(docker ps -q --filter publish=19090)
+
+Blocked proposals per configuration (Finding 8): {'C0': 0, 'C1': 119, 'C2': 79, 'C3': 62, 'C4': 79, 'C5': 61}
+
+SIGKILL on hangs outside C0 (Finding 9): {('C3_adaptive_rag', 'fallback'): 1, ('C4_calibrated', 'fallback'): 1, ('C5_full', 'fallback'): 2}
+
+Oracle successes with no command executed (Finding 10): {'network': 10}
+Command consistency across repeats: raw   4.0% (22/547); container name normalised  49.5% (271/547)
+

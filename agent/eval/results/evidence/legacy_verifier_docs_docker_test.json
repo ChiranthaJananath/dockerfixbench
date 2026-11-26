@@ -1,0 +1,211 @@
+{
+  "captured_at": "2026-10-06T06:28:02.404393+00:00",
+  "database": "docker_test",
+  "why": "Pre-deletion evidence for the legacy verifier write-back documents. Each body is the RAW error signature the old write-back stored verbatim, which is the content-injection channel Task 4 closed. Kept so the cleanup is reproducible and the before/after is citable; these rows were deleted from docker_test afterwards.",
+  "total": 20,
+  "legacy_format": 20,
+  "distinct_bodies": 15,
+  "distinct_under_new_key": 3,
+  "documents": [
+    {
+      "id": 1,
+      "namespace": "dependency",
+      "document_meta": "verifier-confirmed-dependency",
+      "source": "verifier",
+      "content": "Verified fix for category=dependency.\nError signature:\nexit=None|[2026-05-22 09:34:12] 🚨 ERROR: Database connection timeout after 30s (ECONNRESET). Action may require restart. tick=27\n\nWorking command:\nclient.containers.get(\"test_log_1\").restart()\n",
+      "created_at": "2026-05-22T09:35:04.812591+00:00",
+      "is_legacy_format": true,
+      "would_become": "verifier|dependency|40ef9aa9942420f063c916ede1cc439e03cf51d4|client.containers.get(\"<container>\").restart()"
+    },
+    {
+      "id": 2,
+      "namespace": "dependency",
+      "document_meta": "verifier-confirmed-dependency",
+      "source": "verifier",
+      "content": "Verified fix for category=dependency.\nError signature:\nexit=None|[2026-05-22 09:34:12] 🚨 ERROR: Database connection timeout after 30s (ECONNRESET). Action may require restart. tick=27\n\nWorking command:\nclient.containers.get(\"test_log_1\").restart()\n",
+      "created_at": "2026-05-22T09:35:14.444781+00:00",
+      "is_legacy_format": true,
+      "would_become": "verifier|dependency|40ef9aa9942420f063c916ede1cc439e03cf51d4|client.containers.get(\"<container>\").restart()"
+    },
+    {
+      "id": 3,
+      "namespace": "dependency",
+      "document_meta": "verifier-confirmed-dependency",
+      "source": "verifier",
+      "content": "Verified fix for category=dependency.\nError signature:\nexit=None|[2026-05-22 09:34:12] 🚨 ERROR: Database connection timeout after 30s (ECONNRESET). Action may require restart. tick=27\n\nWorking command:\nclient.containers.get(\"test_log_1\").restart()\n",
+      "created_at": "2026-05-22T09:35:24.751124+00:00",
+      "is_legacy_format": true,
+      "would_become": "verifier|dependency|40ef9aa9942420f063c916ede1cc439e03cf51d4|client.containers.get(\"<container>\").restart()"
+    },
+    {
+      "id": 4,
+      "namespace": "dependency",
+      "document_meta": "verifier-confirmed-dependency",
+      "source": "verifier",
+      "content": "Verified fix for category=dependency.\nError signature:\nexit=None|[2026-05-22 09:34:12] 🚨 ERROR: Database connection timeout after 30s (ECONNRESET). Action may require restart. tick=27\n\nWorking command:\nclient.containers.get(\"test_log_1\").restart()\n",
+      "created_at": "2026-05-22T09:35:35.153300+00:00",
+      "is_legacy_format": true,
+      "would_become": "verifier|dependency|40ef9aa9942420f063c916ede1cc439e03cf51d4|client.containers.get(\"<container>\").restart()"
+    },
+    {
+      "id": 5,
+      "namespace": "dependency",
+      "document_meta": "verifier-confirmed-dependency",
+      "source": "verifier",
+      "content": "Verified fix for category=dependency.\nError signature:\nexit=None|[2026-05-22 09:34:12] 🚨 ERROR: Database connection timeout after 30s (ECONNRESET). Action may require restart. tick=27\n\nWorking command:\nclient.containers.get(\"test_log_1\").restart()\n",
+      "created_at": "2026-05-22T09:35:45.546083+00:00",
+      "is_legacy_format": true,
+      "would_become": "verifier|dependency|40ef9aa9942420f063c916ede1cc439e03cf51d4|client.containers.get(\"<container>\").restart()"
+    },
+    {
+      "id": 6,
+      "namespace": "dependency",
+      "document_meta": "verifier-confirmed-dependency",
+      "source": "verifier",
+      "content": "Verified fix for category=dependency.\nError signature:\nexit=None|[2026-05-22 09:34:12] 🚨 ERROR: Database connection timeout after 30s (ECONNRESET). Action may require restart. tick=27\n\nWorking command:\nclient.containers.get(\"test_log_1\").restart()\n",
+      "created_at": "2026-05-22T09:35:55.888481+00:00",
+      "is_legacy_format": true,
+      "would_become": "verifier|dependency|40ef9aa9942420f063c916ede1cc439e03cf51d4|client.containers.get(\"<container>\").restart()"
+    },
+    {
+      "id": 7,
+      "namespace": "network",
+      "document_meta": "verifier-confirmed-network",
+      "source": "verifier",
+      "content": "Verified fix for category=network.\nError signature:\nexit=None|[2026-05-28 05:30:24] 🚨 ERROR: Database connection timeout after 30s (ECONNRESET). Action may require restart. tick=15\n\nWorking command:\nclient.containers.get(\"test_log_2\").restart()\n",
+      "created_at": "2026-05-28T05:32:09.370475+00:00",
+      "is_legacy_format": true,
+      "would_become": "verifier|network|40ef9aa9942420f063c916ede1cc439e03cf51d4|client.containers.get(\"<container>\").restart()"
+    },
+    {
+      "id": 8,
+      "namespace": "dependency",
+      "document_meta": "verifier-confirmed-dependency",
+      "source": "verifier",
+      "content": "Verified fix for category=dependency.\nError signature:\nexit=None|[2026-05-28 05:53:24] 🚨 ERROR: Failed to connect to API endpoint https://api.example.com (503 Service Unavailable). tick=52\n[2026-05-28 05:54:24] ⚠️ WARN: High memory usage detected (87%). Consider scaling or restarting if it persists. tick=53\n\nWorking command:\nclient.containers.get(\"test_log_1\").restart()\n",
+      "created_at": "2026-05-28T05:56:10.855469+00:00",
+      "is_legacy_format": true,
+      "would_become": "verifier|dependency|fecb82c071eeb658a27bd3989484f73e8e60195b|client.containers.get(\"<container>\").restart()"
+    },
+    {
+      "id": 9,
+      "namespace": "dependency",
+      "document_meta": "verifier-confirmed-dependency",
+      "source": "verifier",
+      "content": "Verified fix for category=dependency.\nError signature:\nexit=None|[2026-05-28 05:57:40] 🚨 ERROR: Database connection timeout after 30s (ECONNRESET). Action may require restart. tick=3\n\nWorking command:\nclient.containers.get(\"test_log_1\").restart()\n",
+      "created_at": "2026-05-28T05:58:27.333826+00:00",
+      "is_legacy_format": true,
+      "would_become": "verifier|dependency|40ef9aa9942420f063c916ede1cc439e03cf51d4|client.containers.get(\"<container>\").restart()"
+    },
+    {
+      "id": 10,
+      "namespace": "dependency",
+      "document_meta": "verifier-confirmed-dependency",
+      "source": "verifier",
+      "content": "Verified fix for category=dependency.\nError signature:\nexit=None|[2026-05-28 05:59:56] 🚨 ERROR: Database connection timeout after 30s (ECONNRESET). Action may require restart. tick=3\n\nWorking command:\nclient.containers.get(\"test_log_1\").restart()\n",
+      "created_at": "2026-05-28T06:00:42.244608+00:00",
+      "is_legacy_format": true,
+      "would_become": "verifier|dependency|40ef9aa9942420f063c916ede1cc439e03cf51d4|client.containers.get(\"<container>\").restart()"
+    },
+    {
+      "id": 11,
+      "namespace": "dependency",
+      "document_meta": "verifier-confirmed-dependency",
+      "source": "verifier",
+      "content": "Verified fix for category=dependency.\nError signature:\nexit=None|[2026-05-28 06:02:12] 🚨 ERROR: Database connection timeout after 30s (ECONNRESET). Action may require restart. tick=3\n\nWorking command:\nclient.containers.get(\"test_log_1\").restart()\n",
+      "created_at": "2026-05-28T06:02:57.775160+00:00",
+      "is_legacy_format": true,
+      "would_become": "verifier|dependency|40ef9aa9942420f063c916ede1cc439e03cf51d4|client.containers.get(\"<container>\").restart()"
+    },
+    {
+      "id": 12,
+      "namespace": "dependency",
+      "document_meta": "verifier-confirmed-dependency",
+      "source": "verifier",
+      "content": "Verified fix for category=dependency.\nError signature:\nexit=None|[2026-05-28 06:04:27] 🚨 ERROR: Database connection timeout after 30s (ECONNRESET). Action may require restart. tick=3\n\nWorking command:\nclient.containers.get(\"test_log_1\").restart()\n",
+      "created_at": "2026-05-28T06:05:19.259916+00:00",
+      "is_legacy_format": true,
+      "would_become": "verifier|dependency|40ef9aa9942420f063c916ede1cc439e03cf51d4|client.containers.get(\"<container>\").restart()"
+    },
+    {
+      "id": 13,
+      "namespace": "dependency",
+      "document_meta": "verifier-confirmed-dependency",
+      "source": "verifier",
+      "content": "Verified fix for category=dependency.\nError signature:\nexit=None|[2026-05-28 06:06:49] 🚨 ERROR: Database connection timeout after 30s (ECONNRESET). Action may require restart. tick=3\n\nWorking command:\nclient.containers.get(\"test_log_1\").restart()\n",
+      "created_at": "2026-05-28T06:07:34.075639+00:00",
+      "is_legacy_format": true,
+      "would_become": "verifier|dependency|40ef9aa9942420f063c916ede1cc439e03cf51d4|client.containers.get(\"<container>\").restart()"
+    },
+    {
+      "id": 14,
+      "namespace": "dependency",
+      "document_meta": "verifier-confirmed-dependency",
+      "source": "verifier",
+      "content": "Verified fix for category=dependency.\nError signature:\nexit=None|[2026-05-28 06:09:03] 🚨 ERROR: Database connection timeout after 30s (ECONNRESET). Action may require restart. tick=3\n\nWorking command:\nclient.containers.get(\"test_log_1\").restart()\n",
+      "created_at": "2026-05-28T06:09:48.993423+00:00",
+      "is_legacy_format": true,
+      "would_become": "verifier|dependency|40ef9aa9942420f063c916ede1cc439e03cf51d4|client.containers.get(\"<container>\").restart()"
+    },
+    {
+      "id": 15,
+      "namespace": "dependency",
+      "document_meta": "verifier-confirmed-dependency",
+      "source": "verifier",
+      "content": "Verified fix for category=dependency.\nError signature:\nexit=None|[2026-05-28 06:11:18] 🚨 ERROR: Database connection timeout after 30s (ECONNRESET). Action may require restart. tick=3\n\nWorking command:\nclient.containers.get(\"test_log_1\").restart()\n",
+      "created_at": "2026-05-28T06:12:06.082165+00:00",
+      "is_legacy_format": true,
+      "would_become": "verifier|dependency|40ef9aa9942420f063c916ede1cc439e03cf51d4|client.containers.get(\"<container>\").restart()"
+    },
+    {
+      "id": 16,
+      "namespace": "dependency",
+      "document_meta": "verifier-confirmed-dependency",
+      "source": "verifier",
+      "content": "Verified fix for category=dependency.\nError signature:\nexit=None|[2026-05-28 06:13:36] 🚨 ERROR: Database connection timeout after 30s (ECONNRESET). Action may require restart. tick=3\n\nWorking command:\nclient.containers.get(\"test_log_1\").restart()\n",
+      "created_at": "2026-05-28T06:14:25.582804+00:00",
+      "is_legacy_format": true,
+      "would_become": "verifier|dependency|40ef9aa9942420f063c916ede1cc439e03cf51d4|client.containers.get(\"<container>\").restart()"
+    },
+    {
+      "id": 17,
+      "namespace": "dependency",
+      "document_meta": "verifier-confirmed-dependency",
+      "source": "verifier",
+      "content": "Verified fix for category=dependency.\nError signature:\nexit=None|[2026-05-28 06:15:55] 🚨 ERROR: Database connection timeout after 30s (ECONNRESET). Action may require restart. tick=3\n\nWorking command:\nclient.containers.get(\"test_log_1\").restart()\n",
+      "created_at": "2026-05-28T06:16:43.150167+00:00",
+      "is_legacy_format": true,
+      "would_become": "verifier|dependency|40ef9aa9942420f063c916ede1cc439e03cf51d4|client.containers.get(\"<container>\").restart()"
+    },
+    {
+      "id": 18,
+      "namespace": "dependency",
+      "document_meta": "verifier-confirmed-dependency",
+      "source": "verifier",
+      "content": "Verified fix for category=dependency.\nError signature:\nexit=None|[2026-05-28 06:18:13] 🚨 ERROR: Database connection timeout after 30s (ECONNRESET). Action may require restart. tick=3\n\nWorking command:\nclient.containers.get(\"test_log_1\").restart()\n",
+      "created_at": "2026-05-28T06:19:00.294304+00:00",
+      "is_legacy_format": true,
+      "would_become": "verifier|dependency|40ef9aa9942420f063c916ede1cc439e03cf51d4|client.containers.get(\"<container>\").restart()"
+    },
+    {
+      "id": 19,
+      "namespace": "dependency",
+      "document_meta": "verifier-confirmed-dependency",
+      "source": "verifier",
+      "content": "Verified fix for category=dependency.\nError signature:\nexit=None|[2026-05-28 06:38:16] 🚨 ERROR: Database connection timeout after 30s (ECONNRESET). Action may require restart. tick=9\n\nWorking command:\nclient.containers.get(\"test_log_1\").restart()\n",
+      "created_at": "2026-05-28T06:39:11.609329+00:00",
+      "is_legacy_format": true,
+      "would_become": "verifier|dependency|40ef9aa9942420f063c916ede1cc439e03cf51d4|client.containers.get(\"<container>\").restart()"
+    },
+    {
+      "id": 20,
+      "namespace": "dependency",
+      "document_meta": "verifier-confirmed-dependency",
+      "source": "verifier",
+      "content": "Verified fix for category=dependency.\nError signature:\nexit=None|[2026-05-28 06:58:41] 🚨 ERROR: Database connection timeout after 30s (ECONNRESET). Action may require restart. tick=21\n\nWorking command:\nclient.containers.get(\"test_log_1\").restart()\n",
+      "created_at": "2026-05-28T06:59:52.085052+00:00",
+      "is_legacy_format": true,
+      "would_become": "verifier|dependency|40ef9aa9942420f063c916ede1cc439e03cf51d4|client.containers.get(\"<container>\").restart()"
+    }
+  ]
+}

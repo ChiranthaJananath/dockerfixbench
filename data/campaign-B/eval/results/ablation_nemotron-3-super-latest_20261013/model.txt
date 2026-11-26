@@ -1,0 +1,1 @@
+OLLAMA_MODEL_NAME=nemotron-3-super:latest

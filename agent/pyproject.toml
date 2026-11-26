@@ -1,0 +1,58 @@
+[project]
+name = "docker-error-fixer-v2"
+version = "0.2.0"
+description = "Autonomous Docker error resolver — windowed multi-modal ingestion, specialist multi-agent dispatch, adaptive RAG, verifier-driven closed-loop learning."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    # Web framework
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.30.0",
+    "python-multipart>=0.0.20",
+    # Config
+    "pydantic>=2.9.0",
+    "pydantic-settings>=2.5.0",
+    "python-dotenv>=1.0.0",
+    # Database
+    "sqlalchemy>=2.0.30",
+    "psycopg2-binary>=2.9.9",
+    "pgvector>=0.3.0",
+    # LLMs
+    "langchain-core>=0.3.0",
+    "langchain-community>=0.3.0",
+    "langchain-groq>=0.2.0",
+    "langchain-ollama>=0.2.0",
+    "langgraph>=0.2.0",
+    # Embeddings
+    "sentence-transformers>=3.0.0",
+    # Docker
+    "docker>=7.1.0",
+    # Document ingestion (for RAG corpus)
+    "pymupdf>=1.24.0",
+    "python-docx>=1.1.0",
+    # Web search
+    "duckduckgo-search>=6.0.0",
+    "ddgs>=9.14.4",
+    "pyyaml>=6.0.3",
+    # Pinned below 5 for the embedder. transformers 5.x pulls
+    # huggingface-hub 1.x, under which constructing a SentenceTransformer
+    # aborts the interpreter on Windows with
+    # "OPENSSL_Uplink: no OPENSSL_Applink" even with HF_HUB_OFFLINE=1 and
+    # the model fully cached. 4.57.x is the newest that loads a cached
+    # model without a network call. See eval/README.md.
+    "transformers<5",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+# The project is not installed as a package (package = false), so the
+# repository root has to be importable for `app.` and `eval.` to resolve.
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+]

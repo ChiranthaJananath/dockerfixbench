@@ -1,0 +1,50 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: docker_test
+    ports:
+      # Bound to the loopback interface only. "5432:5432" publishes on every
+      # interface, so on a server with a public IP the database is reachable
+      # from the internet with whatever password is in this file. Nothing
+      # outside this compose project needs to reach Postgres directly; the
+      # app talks to it over the compose network, which this does not affect.
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    labels:
+      # The prune guard refuses to remove anything carrying this label, and a
+      # label survives a rename where a name does not. See
+      # app/services/execution/protection.py.
+      protect: "true"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  app:
+    build: .
+    image: docker-error-fixer-v2
+    depends_on:
+      postgres:
+        condition: service_healthy
+    env_file:
+      - .env
+    ports:
+      # Also loopback-only: every v1 endpoint needs the API key, but an
+      # endpoint that executes Docker commands on the host should not be
+      # listening on a public interface at all. Put a reverse proxy with TLS
+      # in front of it if it has to be reachable.
+      - "127.0.0.1:8000:8000"
+    volumes:
+      # Required so the app can talk to the host Docker daemon. This is also
+      # root on the host: anything that can reach the API can reach the
+      # daemon through it, which is why API_KEY is mandatory.
+      - /var/run/docker.sock:/var/run/docker.sock
+    restart: unless-stopped
+
+volumes:
+  pg_data:

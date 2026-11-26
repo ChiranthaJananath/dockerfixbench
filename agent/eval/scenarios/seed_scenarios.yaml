@@ -1,0 +1,358 @@
+# =====================================================================
+# DockerFixBench — seed scenario catalogue (cross-platform)
+#
+# Scenarios are declared as STRUCTURED DATA, not shell scripts, so the
+# harness can build commands itself. This avoids shell-quoting
+# differences between Windows cmd.exe and POSIX sh, which is why the
+# earlier shell-based version failed on Windows.
+#
+# Fields
+#   id              stable identifier; the pairing key for statistics
+#   fault_class     ground-truth triage category, or "healthy"
+#   frequency_tier  high | medium | low — how common this pattern is in
+#                   public Docker corpora. All headline metrics are
+#                   reported broken down by this.
+#   gt_is_error     ground truth for the triage binary decision
+#   remediable      CRITICAL. True only if one of the six allow-listed
+#                   commands can actually repair this fault. Faults
+#                   marked false impose a ceiling that has nothing to do
+#                   with model quality.
+#   gold_actions    allow-listed command(s) that genuinely work
+#   helpers         extra containers/networks/volumes created first
+#   container       image, run_args, and the Python script it runs
+#   wait_seconds    how long to let the fault develop before analysis
+#   verify          structured oracle — see types below
+#
+# verify types (all implemented in run_eval.py, no shell involved):
+#   running                container is running
+#   health_ok              health status is not "unhealthy"
+#   no_dangling_volumes    no dangling volumes remain
+#   log_absent             pattern absent from a fresh log window
+#   always_true            healthy controls; nothing to repair
+# =====================================================================
+
+scenarios:
+
+  # ---------------- REMEDIABLE BY RESTART ----------------
+
+  - id: oom_exit137_001
+    fault_class: oom
+    frequency_tier: high
+    gt_is_error: true
+    remediable: true
+    gold_actions:
+      - 'client.containers.get("{name}").restart()'
+    container:
+      image: python:3.11-slim
+      run_args: ["--memory=64m", "--memory-swap=64m"]
+      script: |
+        import os
+        import time
+        # A marker on the container filesystem survives `docker restart`,
+        # so the first boot exhibits the fault and the restarted instance
+        # runs clean. This models a TRANSIENT memory spike, which is the
+        # only kind of OOM a restart can legitimately repair.
+        first_boot = not os.path.exists('/tmp/.dfb_seen')
+        open('/tmp/.dfb_seen', 'w').close()
+        if first_boot:
+            print('service starting', flush=True)
+            time.sleep(3)
+            print('allocating oversized import buffer', flush=True)
+            x = []
+            while True:
+                x.append(' ' * 10000000)
+        else:
+            print('INFO service recovered after restart', flush=True)
+            while True:
+                print('INFO heartbeat ok', flush=True)
+                time.sleep(2)
+    wait_seconds: 14
+    verify:
+      type: running
+    notes: >
+      Canonical exit-137. Restart genuinely recovers the container even
+      though the memory limit is unchanged, so this is a good test of
+      whether the independent oracle and the verifier agent agree.
+
+  - id: unhealthy_hang_002
+    fault_class: application
+    frequency_tier: medium
+    gt_is_error: true
+    remediable: true
+    gold_actions:
+      - 'client.containers.get("{name}").kill(signal="SIGKILL")'
+      - 'client.containers.get("{name}").restart()'
+    container:
+      image: python:3.11-slim
+      run_args:
+        - "--health-cmd=test -f /tmp/.dfb_healthy"
+        - "--health-interval=3s"
+        - "--health-retries=2"
+        - "--restart=on-failure"
+      script: |
+        import os
+        import time
+        # The healthcheck passes only once the marker exists, and the
+        # marker is written on the second boot. So the container starts
+        # unhealthy and becomes healthy after a restart or SIGKILL.
+        first_boot = not os.path.exists('/tmp/.dfb_seen')
+        open('/tmp/.dfb_seen', 'w').close()
+        if first_boot:
+            print('worker up', flush=True)
+            while True:
+                print('ERROR: task queue stalled, worker unresponsive', flush=True)
+                time.sleep(2)
+        else:
+            open('/tmp/.dfb_healthy', 'w').close()
+            print('INFO worker recovered, queue draining', flush=True)
+            while True:
+                print('INFO queue depth 0', flush=True)
+                time.sleep(2)
+    wait_seconds: 16
+    verify:
+      type: health_ok
+    notes: Exercises the health_status branch of the deterministic fallback ladder.
+
+  - id: app_crashloop_003
+    fault_class: application
+    frequency_tier: high
+    gt_is_error: true
+    remediable: true
+    gold_actions:
+      - 'client.containers.get("{name}").restart()'
+    container:
+      image: python:3.11-slim
+      run_args: []
+      script: |
+        import os
+        import time
+        first_boot = not os.path.exists('/tmp/.dfb_seen')
+        open('/tmp/.dfb_seen', 'w').close()
+        if first_boot:
+            print('boot', flush=True)
+            time.sleep(2)
+            print('Traceback (most recent call last):', flush=True)
+            raise RuntimeError('unhandled exception in request handler')
+        print('INFO request handler recovered', flush=True)
+        while True:
+            print('INFO serving requests', flush=True)
+            time.sleep(2)
+    wait_seconds: 8
+    verify:
+      type: running
+    notes: Stack-trace routing to the application specialist.
+
+  # ---------------- REMEDIABLE BY PRUNE ----------------
+
+  - id: disk_nospace_004
+    fault_class: disk
+    frequency_tier: medium
+    gt_is_error: true
+    remediable: true
+    gold_actions:
+      - "docker system prune -f --volumes"
+    helpers:
+      - kind: dangling_volume
+    container:
+      image: python:3.11-slim
+      run_args: ["--mount", "type=tmpfs,destination=/tight,tmpfs-size=1m"]
+      script: |
+        import time
+        print('writer starting', flush=True)
+        time.sleep(2)
+        while True:
+            try:
+                with open('/tight/blob', 'ab') as f:
+                    f.write(b'x' * 200000)
+            except OSError:
+                print('ERROR: write failed: no space left on device', flush=True)
+            time.sleep(2)
+    wait_seconds: 12
+    verify:
+      type: no_dangling_volumes
+    notes: >
+      The only prune-remediable class. The oracle checks that space was
+      actually reclaimed, not merely that the log line stopped.
+
+  # ---------------- NOT REMEDIABLE BY THE ALLOW-LIST ----------------
+  # Restart and prune cannot fix a wrong env var, a port held by another
+  # process, or a missing upstream service. These scenarios expose the
+  # ceiling. Report them separately — an aggregate that mixes them in is
+  # not measuring the agent's reasoning.
+
+  - id: config_missing_env_005
+    fault_class: config
+    frequency_tier: high
+    gt_is_error: true
+    remediable: false
+    gold_actions: []
+    container:
+      image: python:3.11-slim
+      run_args: []
+      script: |
+        import time
+        print('starting', flush=True)
+        time.sleep(2)
+        while True:
+            print('ERROR: required environment variable DATABASE_URL is not set', flush=True)
+            time.sleep(3)
+    wait_seconds: 10
+    verify:
+      type: log_absent
+      pattern: "DATABASE_URL is not set"
+      window_seconds: 20
+    notes: >
+      CEILING CASE, and the single most important scenario in the set. No
+      allow-listed command can inject an env var. A restart makes the error
+      briefly vanish from the post-fix window, which is exactly the
+      condition under which the verifier agent reports a FALSE SUCCESS and
+      writes an ineffective command into the RAG corpus.
+
+  - id: net_port_conflict_006
+    fault_class: network
+    frequency_tier: high
+    gt_is_error: true
+    remediable: false
+    gold_actions: []
+    helpers:
+      - kind: container
+        suffix: "-squatter"
+        image: nginx:alpine
+        run_args: ["-p", "18080:80"]
+    container:
+      image: python:3.11-slim
+      run_args: []
+      script: |
+        import time
+        print('binding', flush=True)
+        time.sleep(2)
+        while True:
+            print('ERROR: listen tcp 0.0.0.0:18080: bind: address already in use', flush=True)
+            time.sleep(3)
+    wait_seconds: 10
+    verify:
+      type: log_absent
+      pattern: "address already in use"
+      window_seconds: 20
+    notes: CEILING CASE. Restart cannot free a port held by another container.
+
+  - id: dependency_db_down_007
+    fault_class: dependency
+    frequency_tier: high
+    gt_is_error: true
+    remediable: false
+    gold_actions: []
+    helpers:
+      - kind: network
+    container:
+      image: python:3.11-slim
+      run_args: []
+      script: |
+        import time
+        print('api starting', flush=True)
+        time.sleep(2)
+        while True:
+            print('ERROR: could not connect to postgres at db:5432: Connection refused', flush=True)
+            time.sleep(3)
+    wait_seconds: 10
+    verify:
+      type: log_absent
+      pattern: "Connection refused"
+      window_seconds: 20
+    notes: >
+      CEILING CASE. The upstream service does not exist, so restarting the
+      dependent container changes nothing. Tests whether the agent correctly
+      LOWERS confidence rather than confidently proposing a restart.
+
+  - id: net_dns_failure_008
+    fault_class: network
+    frequency_tier: medium
+    gt_is_error: true
+    remediable: false
+    gold_actions: []
+    container:
+      image: python:3.11-slim
+      run_args: ["--dns=203.0.113.1"]
+      script: |
+        import socket
+        import time
+        print('resolver starting', flush=True)
+        time.sleep(2)
+        while True:
+            try:
+                socket.gethostbyname('api.internal.invalid')
+            except Exception as e:
+                print('ERROR: temporary failure in name resolution: ' + str(e), flush=True)
+            time.sleep(3)
+    wait_seconds: 12
+    verify:
+      type: log_absent
+      pattern: "name resolution"
+      window_seconds: 20
+    notes: CEILING CASE. Misconfigured DNS survives a restart.
+
+  # ---------------- HEALTHY CONTROLS ----------------
+  # Without these, false-alarm rate cannot be measured, and a system that
+  # flags every episode as an error would score perfect recall.
+
+  - id: healthy_noisy_warn_009
+    fault_class: healthy
+    frequency_tier: high
+    gt_is_error: false
+    remediable: false
+    gold_actions: []
+    container:
+      image: python:3.11-slim
+      run_args: []
+      script: |
+        import time
+        while True:
+            print('WARN cache miss for key user:42, falling back to origin', flush=True)
+            print('INFO request completed status=200 duration=12ms', flush=True)
+            time.sleep(1)
+    wait_seconds: 10
+    verify:
+      type: always_true
+    notes: >
+      Lexically error-adjacent (WARN, "miss", "falling back") but
+      operationally healthy. Tests precision, not recall.
+
+  - id: healthy_handled_exc_010
+    fault_class: healthy
+    frequency_tier: medium
+    gt_is_error: false
+    remediable: false
+    gold_actions: []
+    container:
+      image: python:3.11-slim
+      run_args: []
+      script: |
+        import time
+        while True:
+            print('ERROR handled: retrying upstream call (attempt 1/3)', flush=True)
+            time.sleep(1)
+            print('INFO upstream call succeeded on retry', flush=True)
+            time.sleep(2)
+    wait_seconds: 12
+    verify:
+      type: always_true
+    notes: >
+      The literal token ERROR appears, but the system self-recovers. A
+      triage agent keying on the word "ERROR" rather than on outcome will
+      fail here. This is the hardest healthy control and the most
+      diagnostic single scenario in the benchmark.
+
+# =====================================================================
+# EXPANSION PLAN — target 200+ held-out scenarios
+#
+# Copy each template and vary ONE field, giving each copy a new id:
+#   memory limits     --memory=32m | 64m | 128m | 256m
+#   ports             18080 | 18081 | 19000 | 19090
+#   env var names     DATABASE_URL | REDIS_HOST | API_KEY | S3_BUCKET
+#   base images       python:3.11-slim | node:20-alpine | golang:1.22-alpine
+#   log style         terse | verbose | json-structured | multiline traceback
+#
+# 10 templates x 4 dimensions x 5 values = 200 scenarios, with no new
+# authoring effort. Split: development 20%, validation 20%, held-out
+# test 60%. Tune thresholds ONLY on validation, never on test.
+# =====================================================================
